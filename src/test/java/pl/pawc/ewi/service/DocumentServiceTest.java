@@ -1,7 +1,5 @@
 package pl.pawc.ewi.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -9,6 +7,9 @@ import pl.pawc.ewi.entity.Document;
 import pl.pawc.ewi.model.DocumentNotFoundException;
 import jakarta.transaction.Transactional;
 import pl.pawc.ewi.model.FuelConsumptionStandardNotFoundException;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
+
 import java.math.BigDecimal;
 import java.util.Calendar;
 
@@ -58,7 +59,7 @@ class DocumentServiceTest {
 
 	@Test
 	@Transactional
-	void testPostGetPutDeleteDocument() throws JsonProcessingException, FuelConsumptionStandardNotFoundException, DocumentNotFoundException {
+	void testPostGetPutDeleteDocument() throws JacksonException, FuelConsumptionStandardNotFoundException, DocumentNotFoundException {
 		ObjectMapper objectMapper = new ObjectMapper();
 		String input = "{\"number\":\"15/04/2022/C1\",\"date\":\"2022-04-17\",\"kilometers\":\"25\",\"kilometersTrailer\":\"25\",\"machine\":{\"id\":\"C1\"},\"fuelConsumption\":[{\"value\":\"2.5\",\"fuelConsumptionStandard\":{\"id\":\"1\",\"value\":\"1\"},\"refueled\":\"2.5\",\"heating\":\"2.5\"},{\"value\":\"3.5\",\"fuelConsumptionStandard\":{\"id\":\"2\",\"value\":\"2\"},\"refueled\":\"3.5\",\"heating\":\"3.5\"}]}";
 		Document document = objectMapper.readValue(input, Document.class);

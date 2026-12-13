@@ -1,11 +1,11 @@
 package pl.pawc.ewi.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import pl.pawc.ewi.entity.Machine;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 import java.math.BigDecimal;
 
@@ -45,7 +45,7 @@ class UtilServiceTest {
 		ObjectMapper mapper = new ObjectMapper();
 		try {
 			Machine machine = mapper.readValue(machineJson, Machine.class);
-		} catch (JsonProcessingException e) {
+		} catch (JacksonException e) {
 			e.printStackTrace();
 			fail();
 		}

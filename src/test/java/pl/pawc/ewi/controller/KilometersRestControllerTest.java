@@ -1,8 +1,5 @@
 package pl.pawc.ewi.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.ObjectWriter;
-import com.fasterxml.jackson.databind.SerializationFeature;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,13 +12,16 @@ import pl.pawc.ewi.entity.Machine;
 import pl.pawc.ewi.model.KilometersReport;
 import jakarta.servlet.ServletContext;
 import jakarta.transaction.Transactional;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectWriter;
+
 import java.math.BigDecimal;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.springframework.http.MediaType.APPLICATION_JSON_UTF8;
+import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -46,7 +46,6 @@ class KilometersRestControllerTest {
     public void setup() {
         this.mockMvc = MockMvcBuilders.webAppContextSetup(this.webApplicationContext).build();
         ServletContext servletContext = webApplicationContext.getServletContext();
-        objectMapper.configure(SerializationFeature.WRAP_ROOT_VALUE, false);
         ow = objectMapper.writer().withDefaultPrettyPrinter();
         assertNotNull(servletContext);
         assertNotNull(webApplicationContext.getBean("kilometersRestController"));
@@ -83,7 +82,7 @@ class KilometersRestControllerTest {
         requestJson = ow.writeValueAsString(List.of(kilometers));
 
         mockMvc.perform(post("/kilometersList")
-                        .contentType(APPLICATION_JSON_UTF8)
+                        .contentType(APPLICATION_JSON)
                         .content(requestJson))
                 .andExpect(status().isOk());
 
@@ -93,7 +92,7 @@ class KilometersRestControllerTest {
         requestJson = ow.writeValueAsString(List.of(kilometers));
 
         mockMvc.perform(post("/kilometersList")
-                        .contentType(APPLICATION_JSON_UTF8)
+                        .contentType(APPLICATION_JSON)
                         .content(requestJson))
                 .andExpect(status().isOk());
 
@@ -113,7 +112,7 @@ class KilometersRestControllerTest {
         requestJson = ow.writeValueAsString(kilometers);
 
         mockMvc.perform(post("/kilometers")
-                        .contentType(APPLICATION_JSON_UTF8)
+                        .contentType(APPLICATION_JSON)
                         .content(requestJson))
                 .andExpect(status().isOk());
 
@@ -123,7 +122,7 @@ class KilometersRestControllerTest {
         requestJson = ow.writeValueAsString(kilometers);
 
         mockMvc.perform(post("/kilometers")
-                        .contentType(APPLICATION_JSON_UTF8)
+                        .contentType(APPLICATION_JSON)
                         .content(requestJson))
                 .andExpect(status().isOk());
 

@@ -1,8 +1,5 @@
 package pl.pawc.ewi.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.ObjectWriter;
-import com.fasterxml.jackson.databind.SerializationFeature;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,13 +10,15 @@ import org.springframework.web.context.WebApplicationContext;
 import pl.pawc.ewi.entity.Machine;
 
 import jakarta.servlet.ServletContext;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectWriter;
 
 import java.util.Collections;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.springframework.http.MediaType.APPLICATION_JSON_UTF8;
+import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -44,7 +43,6 @@ class MachineRestControllerTest {
     public void setup() {
         this.mockMvc = MockMvcBuilders.webAppContextSetup(this.webApplicationContext).build();
         ServletContext servletContext = webApplicationContext.getServletContext();
-        objectMapper.configure(SerializationFeature.WRAP_ROOT_VALUE, false);
         ow = objectMapper.writer().withDefaultPrettyPrinter();
         assertNotNull(servletContext);
         assertNotNull(webApplicationContext.getBean("machineRestController"));
@@ -77,18 +75,18 @@ class MachineRestControllerTest {
         requestJson = ow.writeValueAsString(machine);
 
         mockMvc.perform(post("/machine")
-                        .contentType(APPLICATION_JSON_UTF8)
+                        .contentType(APPLICATION_JSON)
                         .content(requestJson))
                 .andExpect(status().isOk());
 
         mockMvc.perform(post("/machine")
-                        .contentType(APPLICATION_JSON_UTF8))
+                        .contentType(APPLICATION_JSON))
                 .andExpect(status().isBadRequest());
 
         machine.setId("C1");
         requestJson = ow.writeValueAsString(machine);
         mockMvc.perform(post("/machine")
-                        .contentType(APPLICATION_JSON_UTF8)
+                        .contentType(APPLICATION_JSON)
                         .content(requestJson))
                 .andExpect(status().isBadRequest());
     }
@@ -104,18 +102,18 @@ class MachineRestControllerTest {
         requestJson = ow.writeValueAsString(machine);
 
         mockMvc.perform(put("/machine")
-                        .contentType(APPLICATION_JSON_UTF8)
+                        .contentType(APPLICATION_JSON)
                         .content(requestJson))
                 .andExpect(status().isOk());
 
         mockMvc.perform(put("/machine")
-                        .contentType(APPLICATION_JSON_UTF8))
+                        .contentType(APPLICATION_JSON))
                 .andExpect(status().isBadRequest());
 
         machine.setId("C98");
         requestJson = ow.writeValueAsString(machine);
         mockMvc.perform(put("/machine")
-                        .contentType(APPLICATION_JSON_UTF8)
+                        .contentType(APPLICATION_JSON)
                         .content(requestJson))
                 .andExpect(status().isBadRequest());
 

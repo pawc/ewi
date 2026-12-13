@@ -1,12 +1,12 @@
 package pl.pawc.ewi.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import pl.pawc.ewi.entity.Machine;
 import jakarta.transaction.Transactional;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -35,7 +35,7 @@ class MachineServiceTest {
 
 	@Test
 	@Transactional
-	void testPost() throws JsonProcessingException {
+	void testPost() throws JacksonException {
 		ObjectMapper objectMapper = new ObjectMapper();
 		String input = "{\"id\":\"ABC123\",\"name\":\"Machine 1\",\"description\":\"test machine\",\"fuelConsumptionStandards\":[{\"value\":\"1.2\",\"unit\":\"L/H\",\"usedForHeating\":false},{\"value\":\"3.27\",\"unit\":\"ON/H\",\"usedForHeating\":true}],\"categories\":[{\"name\": \"Ciągniki\"}],\"active\":true}";
 		Machine machine = objectMapper.readValue(input, Machine.class);

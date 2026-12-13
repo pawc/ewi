@@ -52,11 +52,12 @@
                         </span>
                     </td>
                     <td>
-                        <input type="checkbox" th:attr="onclick=|toggleCarriedOver('${category.name}')|"
+                        <input type="checkbox" th:data-name="${category.name}"
+                               onclick="toggleCarriedOver(this.dataset.name)"
                                th:checked="${category.isCarriedOver}"/>
                     </td>
                     <td class="text-right">
-                        <button class="btn btn-danger" th:onclick="deleteBtn([[${category.name])">Usuń <i class="fas fa-trash-alt"></i></button>
+                        <button class="btn btn-danger" th:data-name="${category.name}" onclick="deleteBtn(this.dataset.name)">Usuń <i class="fas fa-trash-alt"></i></button>
                     </td>
                 </tr>
                 </tbody>
