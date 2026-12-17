@@ -12,4 +12,6 @@
         <appender-ref ref="Console" />
     </root>
 
+    <logger name="com.zaxxer.hikari.pool.PoolBase" level="error" />
+
 </configuration>
